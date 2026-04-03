@@ -1,0 +1,503 @@
+# -------------------------------------------------------------------
+# TPA-001: Tampa Bay Dispensary (Degraded)
+# -------------------------------------------------------------------
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trulieve-gen-tpa-001
+  namespace: trulieve-demo
+  labels:
+    app: trulieve-facility-generator
+    facility-id: TPA-001
+    facility-type: dispensary
+    facility-region: Tampa
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: trulieve-facility-generator
+      facility-id: TPA-001
+  template:
+    metadata:
+      labels:
+        app: trulieve-facility-generator
+        facility-id: TPA-001
+        facility-type: dispensary
+        facility-region: Tampa
+    spec:
+      containers:
+        - name: log-generator
+          image: REPLACE_ECR_URI:latest
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+          env:
+            - name: FACILITY_ID
+              value: "TPA-001"
+            - name: FACILITY_NAME
+              value: "Tampa Bay Dispensary"
+            - name: FACILITY_TYPE
+              value: "dispensary"
+            - name: FACILITY_REGION
+              value: "Tampa"
+            - name: FACILITY_LATITUDE
+              value: "27.9506"
+            - name: FACILITY_LONGITUDE
+              value: "-82.4572"
+            - name: DEVICE_COUNT
+              value: "6"
+            - name: POS_COUNT
+              value: "4"
+          volumeMounts:
+            - name: fault-config
+              mountPath: /config
+              readOnly: true
+      volumes:
+        - name: fault-config
+          configMap:
+            name: fault-config
+---
+# -------------------------------------------------------------------
+# TPA-002: Clearwater Dispensary (Degraded)
+# -------------------------------------------------------------------
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trulieve-gen-tpa-002
+  namespace: trulieve-demo
+  labels:
+    app: trulieve-facility-generator
+    facility-id: TPA-002
+    facility-type: dispensary
+    facility-region: Tampa
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: trulieve-facility-generator
+      facility-id: TPA-002
+  template:
+    metadata:
+      labels:
+        app: trulieve-facility-generator
+        facility-id: TPA-002
+        facility-type: dispensary
+        facility-region: Tampa
+    spec:
+      containers:
+        - name: log-generator
+          image: REPLACE_ECR_URI:latest
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+          env:
+            - name: FACILITY_ID
+              value: "TPA-002"
+            - name: FACILITY_NAME
+              value: "Clearwater Dispensary"
+            - name: FACILITY_TYPE
+              value: "dispensary"
+            - name: FACILITY_REGION
+              value: "Tampa"
+            - name: FACILITY_LATITUDE
+              value: "27.9659"
+            - name: FACILITY_LONGITUDE
+              value: "-82.7663"
+            - name: DEVICE_COUNT
+              value: "5"
+            - name: POS_COUNT
+              value: "3"
+          volumeMounts:
+            - name: fault-config
+              mountPath: /config
+              readOnly: true
+      volumes:
+        - name: fault-config
+          configMap:
+            name: fault-config
+---
+# -------------------------------------------------------------------
+# TPA-003: St. Pete Dispensary (Degraded)
+# -------------------------------------------------------------------
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trulieve-gen-tpa-003
+  namespace: trulieve-demo
+  labels:
+    app: trulieve-facility-generator
+    facility-id: TPA-003
+    facility-type: dispensary
+    facility-region: Tampa
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: trulieve-facility-generator
+      facility-id: TPA-003
+  template:
+    metadata:
+      labels:
+        app: trulieve-facility-generator
+        facility-id: TPA-003
+        facility-type: dispensary
+        facility-region: Tampa
+    spec:
+      containers:
+        - name: log-generator
+          image: REPLACE_ECR_URI:latest
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+          env:
+            - name: FACILITY_ID
+              value: "TPA-003"
+            - name: FACILITY_NAME
+              value: "St. Pete Dispensary"
+            - name: FACILITY_TYPE
+              value: "dispensary"
+            - name: FACILITY_REGION
+              value: "Tampa"
+            - name: FACILITY_LATITUDE
+              value: "27.7676"
+            - name: FACILITY_LONGITUDE
+              value: "-82.6403"
+            - name: DEVICE_COUNT
+              value: "5"
+            - name: POS_COUNT
+              value: "3"
+          volumeMounts:
+            - name: fault-config
+              mountPath: /config
+              readOnly: true
+      volumes:
+        - name: fault-config
+          configMap:
+            name: fault-config
+---
+# -------------------------------------------------------------------
+# JAX-001: Jacksonville Dispensary (Healthy)
+# -------------------------------------------------------------------
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trulieve-gen-jax-001
+  namespace: trulieve-demo
+  labels:
+    app: trulieve-facility-generator
+    facility-id: JAX-001
+    facility-type: dispensary
+    facility-region: Jacksonville
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: trulieve-facility-generator
+      facility-id: JAX-001
+  template:
+    metadata:
+      labels:
+        app: trulieve-facility-generator
+        facility-id: JAX-001
+        facility-type: dispensary
+        facility-region: Jacksonville
+    spec:
+      containers:
+        - name: log-generator
+          image: REPLACE_ECR_URI:latest
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+          env:
+            - name: FACILITY_ID
+              value: "JAX-001"
+            - name: FACILITY_NAME
+              value: "Jacksonville Dispensary"
+            - name: FACILITY_TYPE
+              value: "dispensary"
+            - name: FACILITY_REGION
+              value: "Jacksonville"
+            - name: FACILITY_LATITUDE
+              value: "30.3322"
+            - name: FACILITY_LONGITUDE
+              value: "-81.6557"
+            - name: DEVICE_COUNT
+              value: "8"
+            - name: POS_COUNT
+              value: "5"
+          volumeMounts:
+            - name: fault-config
+              mountPath: /config
+              readOnly: true
+      volumes:
+        - name: fault-config
+          configMap:
+            name: fault-config
+---
+# -------------------------------------------------------------------
+# MIA-001: Miami Dispensary (Healthy)
+# -------------------------------------------------------------------
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trulieve-gen-mia-001
+  namespace: trulieve-demo
+  labels:
+    app: trulieve-facility-generator
+    facility-id: MIA-001
+    facility-type: dispensary
+    facility-region: Miami
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: trulieve-facility-generator
+      facility-id: MIA-001
+  template:
+    metadata:
+      labels:
+        app: trulieve-facility-generator
+        facility-id: MIA-001
+        facility-type: dispensary
+        facility-region: Miami
+    spec:
+      containers:
+        - name: log-generator
+          image: REPLACE_ECR_URI:latest
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+          env:
+            - name: FACILITY_ID
+              value: "MIA-001"
+            - name: FACILITY_NAME
+              value: "Miami Dispensary"
+            - name: FACILITY_TYPE
+              value: "dispensary"
+            - name: FACILITY_REGION
+              value: "Miami"
+            - name: FACILITY_LATITUDE
+              value: "25.7617"
+            - name: FACILITY_LONGITUDE
+              value: "-80.1918"
+            - name: DEVICE_COUNT
+              value: "7"
+            - name: POS_COUNT
+              value: "4"
+          volumeMounts:
+            - name: fault-config
+              mountPath: /config
+              readOnly: true
+      volumes:
+        - name: fault-config
+          configMap:
+            name: fault-config
+---
+# -------------------------------------------------------------------
+# ORL-001: Orlando Cultivation (Healthy, no POS)
+# -------------------------------------------------------------------
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trulieve-gen-orl-001
+  namespace: trulieve-demo
+  labels:
+    app: trulieve-facility-generator
+    facility-id: ORL-001
+    facility-type: cultivation
+    facility-region: Orlando
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: trulieve-facility-generator
+      facility-id: ORL-001
+  template:
+    metadata:
+      labels:
+        app: trulieve-facility-generator
+        facility-id: ORL-001
+        facility-type: cultivation
+        facility-region: Orlando
+    spec:
+      containers:
+        - name: log-generator
+          image: REPLACE_ECR_URI:latest
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+          env:
+            - name: FACILITY_ID
+              value: "ORL-001"
+            - name: FACILITY_NAME
+              value: "Orlando Cultivation"
+            - name: FACILITY_TYPE
+              value: "cultivation"
+            - name: FACILITY_REGION
+              value: "Orlando"
+            - name: FACILITY_LATITUDE
+              value: "28.5383"
+            - name: FACILITY_LONGITUDE
+              value: "-81.3792"
+            - name: DEVICE_COUNT
+              value: "15"
+            - name: POS_COUNT
+              value: "0"
+          volumeMounts:
+            - name: fault-config
+              mountPath: /config
+              readOnly: true
+      volumes:
+        - name: fault-config
+          configMap:
+            name: fault-config
+---
+# -------------------------------------------------------------------
+# TLH-001: Tallahassee Distribution (Healthy, no POS)
+# -------------------------------------------------------------------
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trulieve-gen-tlh-001
+  namespace: trulieve-demo
+  labels:
+    app: trulieve-facility-generator
+    facility-id: TLH-001
+    facility-type: distribution
+    facility-region: Tallahassee
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: trulieve-facility-generator
+      facility-id: TLH-001
+  template:
+    metadata:
+      labels:
+        app: trulieve-facility-generator
+        facility-id: TLH-001
+        facility-type: distribution
+        facility-region: Tallahassee
+    spec:
+      containers:
+        - name: log-generator
+          image: REPLACE_ECR_URI:latest
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+          env:
+            - name: FACILITY_ID
+              value: "TLH-001"
+            - name: FACILITY_NAME
+              value: "Tallahassee Distribution"
+            - name: FACILITY_TYPE
+              value: "distribution"
+            - name: FACILITY_REGION
+              value: "Tallahassee"
+            - name: FACILITY_LATITUDE
+              value: "30.4383"
+            - name: FACILITY_LONGITUDE
+              value: "-84.2807"
+            - name: DEVICE_COUNT
+              value: "10"
+            - name: POS_COUNT
+              value: "0"
+          volumeMounts:
+            - name: fault-config
+              mountPath: /config
+              readOnly: true
+      volumes:
+        - name: fault-config
+          configMap:
+            name: fault-config
+---
+# -------------------------------------------------------------------
+# TPA-HQ: Tampa HQ (Healthy, no POS)
+# -------------------------------------------------------------------
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trulieve-gen-tpa-hq
+  namespace: trulieve-demo
+  labels:
+    app: trulieve-facility-generator
+    facility-id: TPA-HQ
+    facility-type: corporate
+    facility-region: Tampa
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: trulieve-facility-generator
+      facility-id: TPA-HQ
+  template:
+    metadata:
+      labels:
+        app: trulieve-facility-generator
+        facility-id: TPA-HQ
+        facility-type: corporate
+        facility-region: Tampa
+    spec:
+      containers:
+        - name: log-generator
+          image: REPLACE_ECR_URI:latest
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+          env:
+            - name: FACILITY_ID
+              value: "TPA-HQ"
+            - name: FACILITY_NAME
+              value: "Tampa HQ"
+            - name: FACILITY_TYPE
+              value: "corporate"
+            - name: FACILITY_REGION
+              value: "Tampa"
+            - name: FACILITY_LATITUDE
+              value: "27.9478"
+            - name: FACILITY_LONGITUDE
+              value: "-82.4584"
+            - name: DEVICE_COUNT
+              value: "12"
+            - name: POS_COUNT
+              value: "0"
+          volumeMounts:
+            - name: fault-config
+              mountPath: /config
+              readOnly: true
+      volumes:
+        - name: fault-config
+          configMap:
+            name: fault-config

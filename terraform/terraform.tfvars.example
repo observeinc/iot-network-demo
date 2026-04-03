@@ -1,0 +1,3 @@
+observe_customer_id  = "YOUR_OBSERVE_CUSTOMER_ID"
+observe_ingest_token = "YOUR_OBSERVE_INGEST_TOKEN"
+aws_region           = "us-east-1"

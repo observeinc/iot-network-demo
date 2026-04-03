@@ -1,0 +1,2 @@
+# No external dependencies required.
+# Generator uses only Python stdlib (json, asyncio, hashlib, os, random, time).

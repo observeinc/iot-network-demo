@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fault-config
+  namespace: trulieve-demo
+data:
+  fault-state.json: |
+    {
+      "degraded_facilities": ["TPA-001", "TPA-002", "TPA-003"],
+      "fault_mode": "firmware_wan_flap",
+      "affected_firmware": "v18.107",
+      "flap_interval_seconds": 120,
+      "affected_pos_pct": 0.70
+    }

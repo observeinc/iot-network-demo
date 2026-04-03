@@ -1,0 +1,22 @@
+# Observe Agent Helm chart values override
+# Reference: https://docs.observeinc.com/docs/kubernetes
+
+observe:
+  collectionEndpoint:
+    value: ""  # Set via --set at install time
+
+cluster:
+  name: "trulieve-demo"
+
+node:
+  containers:
+    logs:
+      enabled: true
+  forwarder:
+    enabled: true
+    metrics:
+      outputFormat: "otel"
+
+application:
+  prometheusScrape:
+    enabled: false
